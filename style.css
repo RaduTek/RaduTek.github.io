@@ -342,6 +342,7 @@ small, .text-small {
 
 .page .content {
     position: relative;
+    overflow: hidden;
     background-color: #fff;
     color: #000;
     background: -webkit-linear-gradient(top, rgba(255, 255, 255, 0.85), #fff 150px);
@@ -363,22 +364,29 @@ small, .text-small {
 }
 
 .page .content .side {
-    float: right;
-    max-width: 260px;
-    width: 100%;
-    min-height: 200px;
+    position: absolute;
+    top: 20px;
+    bottom: 0;
+    width: 240px;
     color: #222;
-    margin: 20px 0 20px 20px;
-    padding-right: 15px;
-    border-radius: 10px 0 0 10px;
-    background-color: rgba(255,255,255,0.5);
+    background-color: #fff;
     line-height: 1.2;
     font-size: 13px;
 }
 
 .page.dark .content .side {
     color: #ddd;
-    background-color: rgba(29, 39, 46, 0.6);
+    background-color: #1D272E
+}
+
+.page .content .side-left {
+    left: 0;
+    border-top-right-radius: 10px;
+}
+.page .content .side-right {
+    right: 0;
+    padding-right: 15px;
+    border-top-left-radius: 10px;
 }
 
 .page .content .side h1 {
@@ -426,9 +434,11 @@ small, .text-small {
     border-color: rgba(85, 102, 136, 0.8);
 }
 
-.page .content .side ~ main {
-    max-width: 720px;
-    max-width: calc(100% - 280px);
+.page .content .side-left ~ main {
+    margin-left: 240px;
+}
+.page .content .side-right ~ main {
+    margin-right: 250px;
 }
 
 .page .content main {
@@ -676,14 +686,6 @@ pre code {
         border-radius: 0;
         border-width: 1px 0px;
     }
-
-    .page .content .side {
-        max-width: 240px;
-    }
-
-    .page .content .side ~ main {
-        max-width: calc(100% - 260px);
-    }
 }
 
 @media screen and (max-width: 767px) {
@@ -692,7 +694,7 @@ pre code {
     }
 
     .page .content .side ~ main {
-        max-width: initial;
+        margin: 0;
     }
 }
 
@@ -708,5 +710,24 @@ pre code {
         border-top-right-radius: 0;
         border-bottom-right-radius: 0;
         border-bottom-left-radius: 0;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .constrain {
+        min-width: 1000px;
+        width: 80%;
+        max-width: 1440px;
+    }
+
+    .page .content .side-left ~ main {
+        margin-left: 260px;
+    }
+    .page .content .side-right ~ main {
+        margin-right: 275px;
+    }
+
+    .page .content .side {
+        width: 260px;
     }
 }
