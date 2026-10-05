@@ -364,10 +364,9 @@ small, .text-small {
 }
 
 .page .content .side {
-    position: absolute;
-    top: 20px;
-    bottom: 0;
+    margin-top: 20px;
     width: 240px;
+    min-height: 250px;
     color: #222;
     background-color: #fff;
     line-height: 1.2;
@@ -380,12 +379,11 @@ small, .text-small {
 }
 
 .page .content .side-left {
-    left: 0;
+    float: left;
     border-top-right-radius: 10px;
 }
 .page .content .side-right {
-    right: 0;
-    padding-right: 15px;
+    float: right;
     border-top-left-radius: 10px;
 }
 
@@ -427,7 +425,7 @@ small, .text-small {
     border-width: 0 0 1px 0;
     border-bottom: 1px dashed #ddd;
     border-bottom: 1px dashed rgba(0, 0, 0, 0.2);
-    margin: -4px 0 -4px 15px;
+    margin: -4px 15px;
 }
 .page.dark .content .side hr {
     border-color: #3A495E;
@@ -438,7 +436,7 @@ small, .text-small {
     margin-left: 240px;
 }
 .page .content .side-right ~ main {
-    margin-right: 250px;
+    margin-right: 240px;
 }
 
 .page .content main {
@@ -724,7 +722,7 @@ pre code {
         margin-left: 260px;
     }
     .page .content .side-right ~ main {
-        margin-right: 275px;
+        margin-right: 260px;
     }
 
     .page .content .side {
