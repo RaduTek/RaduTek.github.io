@@ -667,6 +667,52 @@ pre code {
     border-radius: 0;
 }
 
+.content main ul.tags {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow: hidden;
+}
+
+.content main ul.tags li {
+    float: left;
+    background-color: #eee;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 1px 6px;
+    margin: 0 4px 0 0;
+    font-size: 11px;
+    box-shadow: inset 0 1px 0 #fafafa;
+}
+.dark .content main ul.tags li {
+    background-color: #1D272E;
+    border-color: #155963;
+    box-shadow: inset 0 1px 0 #142028;
+}
+
+.content main ul.tags li a {
+    color: inherit;
+    text-decoration: none;
+}
+.content main ul.tags li a:hover {
+    text-decoration: underline;
+}
+
+.content main table,
+.content main tr,
+.content main td,
+.content main th {
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+}
+.dark .content main table,
+.dark .content main tr,
+.dark .content main td,
+.dark .content main th {
+    border-color: #155963;
+}
+
 @media screen and (max-width: 1000px) {
     .page .header .logo-image {
         left: 0;
