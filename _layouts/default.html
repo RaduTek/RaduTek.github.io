@@ -70,45 +70,60 @@
     </div>
 
     <footer class="footer">
-        <p>Copyright &copy; RaduTek 2026. <a href="javascript:toggleTheme()">Change Theme</a> <a href="https://github.com/RaduTek/RaduTek.github.io" target="_blank">Source</a></p>
+        <p>Copyright &copy; RaduTek 2026. Theme:
+            <a href="javascript:setTheme('light')" class="theme-link" id="theme-light">Light</a>
+            <a href="javascript:setTheme('dark')" class="theme-link" id="theme-dark">Dark</a>
+            <a href="javascript:setTheme('system')" class="theme-link" id="theme-system">System</a>
+            <a href="https://github.com/RaduTek/RaduTek.github.io" target="_blank">Source</a></p>
     </footer>
 
     <script>
     var page = $("#page");
+    var themeMode = "system";
+    var darkQuery = null;
 
-    (function () {
-        var saved = null;
+    function applyTheme() {
+        var dark = themeMode === "dark" ||
+            (themeMode === "system" && !!darkQuery && darkQuery.matches);
 
+        page.toggleClass("dark", dark);
+        $(".theme-link").removeClass("selected").removeAttr("aria-current");
+        $("#theme-" + themeMode).addClass("selected").attr("aria-current", "true");
+    }
+
+    function setTheme(mode) {
+        themeMode = mode;
+        applyTheme();
+
+        // No saved value means "follow the system"
         try {
-            saved = localStorage.getItem("theme");
-        } catch (e) {
-        }
-
-        if (saved === "dark") {
-            page.addClass("dark");
-        } else if (saved === "light") {
-        } else {
-            var prefersDark = false;
-            try {
-                prefersDark = window.matchMedia &&
-                    window.matchMedia("(prefers-color-scheme: dark)").matches;
-            } catch (e) {
+            if (mode === "system") {
+                localStorage.removeItem("theme");
+            } else {
+                localStorage.setItem("theme", mode);
             }
-
-            if (prefersDark) {
-                page.addClass("dark");
-            }
-        }
-    })();
-
-    function toggleTheme() {
-        page.toggleClass("dark");
-
-        try {
-            localStorage.setItem("theme", page.hasClass("dark") ? "dark" : "light");
         } catch (e) {
         }
     }
+
+    (function () {
+        try {
+            var saved = localStorage.getItem("theme");
+            if (saved === "dark" || saved === "light") {
+                themeMode = saved;
+            }
+        } catch (e) {
+        }
+
+        try {
+            darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+            // addListener is deprecated, but also works in older browsers
+            darkQuery.addListener(applyTheme);
+        } catch (e) {
+        }
+
+        applyTheme();
+    })();
     </script>
 </body>
 
