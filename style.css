@@ -556,6 +556,11 @@ small, .text-small {
     color: #999;
 }
 
+.footer a.theme-link.selected {
+    color: #999;
+    text-decoration: none;
+}
+
 .post-list .post-title a {
     text-decoration: none;
 }
